@@ -2,8 +2,11 @@ using UnityEngine;
 
 public class ForceApplier : MonoBehaviour
 {
-    private void Start()
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private Vector3 force = new Vector3(2f, 0f, 0f);
+
+    private void FixedUpdate()
     {
-        Debug.Log($"{name} has a ForceApplier");
+        rb.AddForce(force);
     }
 }

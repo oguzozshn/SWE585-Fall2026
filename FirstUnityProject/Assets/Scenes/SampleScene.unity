@@ -1697,6 +1697,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91347bb67a5ce2b4e9b420ced1e9d49f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForceApplier
+  rb: {fileID: 2055266914}
+  force: {x: 10, y: 0, z: 0}
 --- !u!54 &2055266914
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1731,7 +1733,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2055266912}
-  m_Material: {fileID: 13400000, guid: 0394fc62f14074e4da5bcc6e4a367f5e, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
