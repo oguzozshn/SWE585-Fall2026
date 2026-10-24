@@ -10,6 +10,17 @@
 /*/[Mm]emoryCaptures/
 /*/[Rr]ecordings/
 
+# Homework projects are nested one level deeper (e.g. HomeWork2/Collision Tests/).
+/*/*/[Ll]ibrary/
+/*/*/[Tt]emp/
+/*/*/[Oo]bj/
+/*/*/[Bb]uild/
+/*/*/[Bb]uilds/
+/*/*/[Ll]ogs/
+/*/*/[Uu]ser[Ss]ettings/
+/*/*/[Mm]emoryCaptures/
+/*/*/[Rr]ecordings/
+
 # IDE and generated project files
 .vs/
 .vscode/
