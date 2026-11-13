@@ -9,7 +9,7 @@ public class GuardAnimator : MonoBehaviour
 
     [Header("Footsteps")]
     [SerializeField] private AudioClip[] footstepClips;
-    [SerializeField] private float stepDistance = 0.9f;
+    [SerializeField] private float footSwitchMargin = 0.03f;
     [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.55f;
     [SerializeField, Range(0f, 0.3f)] private float pitchVariation = 0.08f;
 
@@ -20,7 +20,10 @@ public class GuardAnimator : MonoBehaviour
 
     private Vector3 lastPosition;
     private AudioSource footstepSource;
-    private float distanceSinceStep;
+    private Transform leftFoot;
+    private Transform rightFoot;
+    private bool leftFootPlanted;
+    private float lastStepTime;
     private int lastClipIndex = -1;
 
     private void Awake()
@@ -60,19 +63,36 @@ public class GuardAnimator : MonoBehaviour
         animator.SetFloat(SpeedId, speed);
         animator.SetFloat(AnimSpeedId, Mathf.Clamp(speed / walkAnimationSpeed, 0.5f, 3f));
 
-        UpdateFootsteps(delta.magnitude);
+        UpdateFootsteps(speed);
     }
 
-    private void UpdateFootsteps(float distanceMoved)
+    // Plays a step exactly when a foot of the animated model touches the ground,
+    // so the sound always matches the walk cycle
+    private void UpdateFootsteps(float speed)
     {
-        if (distanceMoved <= 0f || stepDistance <= 0f) return;
+        if (leftFoot == null && animator.isHuman)
+        {
+            leftFoot = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+            rightFoot = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+        }
+        if (leftFoot == null || rightFoot == null) return;
 
-        distanceSinceStep += distanceMoved;
-        if (distanceSinceStep < stepDistance) return;
+        // A step lands when the swinging foot drops below the planted one, so compare
+        // the two feet instead of using absolute heights that differ per model
+        float difference = leftFoot.position.y - rightFoot.position.y;
+        bool leftPlanted = leftFootPlanted;
+        if (difference < -footSwitchMargin) leftPlanted = true;
+        else if (difference > footSwitchMargin) leftPlanted = false;
 
-        // Keep the leftover distance so the rhythm stays even at any frame rate
-        distanceSinceStep %= stepDistance;
-        PlayFootstep();
+        if (leftPlanted != leftFootPlanted)
+        {
+            leftFootPlanted = leftPlanted;
+            if (speed > 0.1f && Time.time - lastStepTime > 0.2f)
+            {
+                lastStepTime = Time.time;
+                PlayFootstep();
+            }
+        }
     }
 
     private void PlayFootstep()
