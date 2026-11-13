@@ -1131,8 +1131,8 @@ GameObject:
   - component: {fileID: 545377922}
   - component: {fileID: 545377921}
   - component: {fileID: 545377920}
-  - component: {fileID: 545377919}
   - component: {fileID: 545377923}
+  - component: {fileID: 545377924}
   m_Layer: 0
   m_Name: Key
   m_TagString: Key
@@ -1140,27 +1140,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &545377919
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 545377918}
-  m_Material: {fileID: 13400000, guid: 24ee0eb6869a07b4db4be7953e0577e9, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &545377920
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1260,6 +1239,27 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!65 &545377924
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 545377918}
+  m_Material: {fileID: 13400000, guid: 24ee0eb6869a07b4db4be7953e0577e9, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &558029126
 GameObject:
   m_ObjectHideFlags: 0
@@ -2437,6 +2437,7 @@ GameObject:
   - component: {fileID: 1130588446}
   - component: {fileID: 1130588445}
   - component: {fileID: 1130588450}
+  - component: {fileID: 1130588451}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2581,6 +2582,23 @@ MonoBehaviour:
   moveSpeed: 5
   turnSpeed: 720
   cameraTransform: {fileID: 330585546}
+--- !u!114 &1130588451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1130588444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39628125a4b0a8f45ae280a9c0cf28d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyKick
+  key: {fileID: 545377923}
+  kickRange: 2
+  upForce: 4
+  pullForce: 3
+  cooldown: 0.5
 --- !u!1 &1158130200
 GameObject:
   m_ObjectHideFlags: 0
