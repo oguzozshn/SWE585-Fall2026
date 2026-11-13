@@ -9,9 +9,11 @@ public class Door : MonoBehaviour
     {
         if (isOpening || !collision.gameObject.CompareTag("Key")) return;
         isOpening = true;
-        StartCoroutine(OpenAndWin());
+        // The key is used up; walking through the open doorway wins the game (see ExitZone)
+        collision.gameObject.SetActive(false);
+        StartCoroutine(Open());
     }
-    private IEnumerator OpenAndWin()
+    private IEnumerator Open()
     {
         Vector3 closedPosition = transform.position;
         Vector3 openPosition = closedPosition + Vector3.up * openHeight;
@@ -22,6 +24,6 @@ public class Door : MonoBehaviour
             transform.position = Vector3.Lerp(closedPosition, openPosition, elapsed / openDuration);
             yield return null;
         }
-        GameManager.Instance.Win();
+        transform.position = openPosition;
     }
 }

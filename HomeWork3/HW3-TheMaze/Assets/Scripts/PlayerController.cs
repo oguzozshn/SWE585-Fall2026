@@ -33,6 +33,10 @@ public class PlayerController : MonoBehaviour
     }
     private void FixedUpdate()
     {
+        // Collisions, the patrolling guard or wall friction must not spin the character;
+        // only this script should decide which way the player faces.
+        rb.angularVelocity = Vector3.zero;
+
         Vector3 velocity = moveDirection * moveSpeed;
         velocity.y = rb.linearVelocity.y;
         rb.linearVelocity = velocity;
