@@ -6,7 +6,7 @@ public class KillZone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log(deathMessage);
+            GameManager.Instance.Lose(deathMessage);
         }
     }
 }
