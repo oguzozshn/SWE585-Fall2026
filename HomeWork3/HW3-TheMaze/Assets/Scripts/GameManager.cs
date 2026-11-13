@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+    // Raised once when the round ends; true means the player escaped
+    public static event System.Action<bool> GameEnded;
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text messageText;
@@ -16,13 +18,13 @@ public class GameManager : MonoBehaviour
     }
     public void Win()
     {
-        EndGame("YOU ESCAPED!", "The key opened the door.");
+        EndGame("YOU ESCAPED!", "The key opened the door.", true);
     }
     public void Lose(string reason)
     {
-        EndGame("YOU DIED", reason);
+        EndGame("YOU DIED", reason, false);
     }
-    private void EndGame(string title, string message)
+    private void EndGame(string title, string message, bool won)
     {
         if (isGameOver) return;
         isGameOver = true;
@@ -32,6 +34,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        GameEnded?.Invoke(won);
     }
     public void PlayAgain()
     {
