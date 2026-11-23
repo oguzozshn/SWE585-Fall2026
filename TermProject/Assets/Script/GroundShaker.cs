@@ -5,9 +5,9 @@ using UnityEngine.InputSystem;
 public class GroundShaker : MonoBehaviour
 {
     [SerializeField] private Vector3 shakeAxis = Vector3.right;
-    [SerializeField] private float amplitude = 0.3f;
-    [SerializeField] private float frequency = 2f;
-    [SerializeField] private float duration = 10f;
+    [SerializeField] private float amplitude = 1f;
+    [SerializeField] private float frequency = 1.5f;
+    [SerializeField] private float duration = 20f;
 
     private Rigidbody body;
     private Vector3 startPosition;

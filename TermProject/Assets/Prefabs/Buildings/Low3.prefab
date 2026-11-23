@@ -385,10 +385,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5600209594312211777}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 1000
+  m_BreakTorque: 1000
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!1001 &648659076155806101
@@ -473,10 +473,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5404345084275932103}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &98480434165913034
@@ -489,10 +489,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6247684231110026845}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!54 &4457474663005732228 stripped
@@ -594,10 +594,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 4758574773464409551}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &7397814636477411021
@@ -610,10 +610,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5924139198618891290}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &2358445795053888863
@@ -626,10 +626,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5728627659414301492}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &5234484622705238616
@@ -642,10 +642,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 174997245167167186}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!1001 &1106280354003996260
@@ -735,10 +735,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8504272862978537929}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &4252410687663062279
@@ -751,10 +751,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5404345084275932103}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &9159308582842688914 stripped
@@ -848,10 +848,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 4457474663005732228}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &4928694900648964123
@@ -864,10 +864,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5404345084275932103}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &8321739508094893031
@@ -880,10 +880,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6247684231110026845}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!1001 &1703041738337218211
@@ -973,10 +973,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5924139198618891290}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &3823944371121866261
@@ -989,10 +989,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 1456321654883592207}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &7486180834649589077 stripped
@@ -1080,10 +1080,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8504272862978537929}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 1000
+  m_BreakTorque: 1000
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &9203497449003260784 stripped
@@ -1238,10 +1238,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6247684231110026845}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 1000
+  m_BreakTorque: 1000
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!54 &7459470144710095943 stripped
@@ -1336,10 +1336,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8504272862978537929}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &9047642606106894497
@@ -1352,10 +1352,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5600209594312211777}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &5113771165418512693 stripped
@@ -1443,10 +1443,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 1456321654883592207}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 1000
+  m_BreakTorque: 1000
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!54 &9220944847790515940 stripped
@@ -1534,10 +1534,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5924139198618891290}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 1000
+  m_BreakTorque: 1000
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!54 &8484951754068322451 stripped
@@ -1696,10 +1696,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 4758574773464409551}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &7672297164092576222
@@ -1712,10 +1712,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6649915074872946879}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &9118014112813802203
@@ -1728,10 +1728,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2557540019717522098}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &1898198720271930456
@@ -1744,10 +1744,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7803956762926171133}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &5629518771383865616 stripped
@@ -1847,10 +1847,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 9220944847790515940}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &260258967096682680
@@ -1863,10 +1863,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2128164658850499155}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!1001 &5652114782234551787
@@ -1953,10 +1953,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8135393660180438217}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &6118514830495921199
@@ -1969,10 +1969,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 9220944847790515940}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &1276655494515205167
@@ -1985,10 +1985,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2128164658850499155}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &2121405834739313296
@@ -2001,10 +2001,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6649915074872946879}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &5682675633436159191 stripped
@@ -2096,10 +2096,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 174997245167167186}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &8103310915664426178
@@ -2112,10 +2112,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 4457474663005732228}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &6404511401563162062
@@ -2128,10 +2128,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 4289135993388130933}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &4561971238571957412
@@ -2144,10 +2144,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6687841261193768934}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &4658379798103939806 stripped
@@ -2240,10 +2240,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7459470144710095943}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 1000
+  m_BreakTorque: 1000
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!1001 &6272821896660478429
@@ -2326,10 +2326,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5728627659414301492}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 1000
+  m_BreakTorque: 1000
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &3719479426440800632 stripped
@@ -2424,10 +2424,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8484951754068322451}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &2916047301007894458
@@ -2440,10 +2440,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 9220944847790515940}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!54 &7831213144906898182 stripped
@@ -2538,10 +2538,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5728627659414301492}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &7349677608875981379
@@ -2554,10 +2554,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7459470144710095943}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!54 &7803956762926171133 stripped
@@ -2649,10 +2649,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7831213144906898182}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &4894058844986441701
@@ -2665,10 +2665,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8484951754068322451}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &3152368065071424124
@@ -2681,10 +2681,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 9220944847790515940}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &372636111816896646
@@ -2697,10 +2697,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2557540019717522098}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &6359992664546112090 stripped
@@ -2789,10 +2789,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 4289135993388130933}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &3171201801457463481
@@ -2805,10 +2805,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8504272862978537929}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &7580959251027696117
@@ -2821,10 +2821,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5404345084275932103}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &6432014983940200676 stripped
@@ -2916,10 +2916,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6061038968883471517}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &6100400344748588471
@@ -2932,10 +2932,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2166688580117218834}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &7632644908013016937
@@ -2948,10 +2948,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2128164658850499155}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &2682613567930780294
@@ -2964,10 +2964,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7803956762926171133}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &6658134210119107049 stripped
@@ -3055,10 +3055,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5404345084275932103}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 1000
+  m_BreakTorque: 1000
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &4159713931539203941 stripped
@@ -3153,10 +3153,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2166688580117218834}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &416865848661957603
@@ -3169,10 +3169,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2128164658850499155}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!54 &6061038968883471517 stripped
@@ -3264,10 +3264,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6649915074872946879}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &33405167093523292
@@ -3280,10 +3280,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 1456321654883592207}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &6776797177378235812
@@ -3296,10 +3296,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7459470144710095943}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &960066358424296177
@@ -3312,10 +3312,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 4457474663005732228}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &7070859148291956347 stripped
@@ -3415,10 +3415,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8484951754068322451}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &3948937014759322472
@@ -3431,10 +3431,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2166688580117218834}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!1001 &7499516310103819255
@@ -3524,10 +3524,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5600209594312211777}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &8000594391802315298
@@ -3540,10 +3540,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6247684231110026845}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!54 &6687841261193768934 stripped
@@ -3638,10 +3638,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 1456321654883592207}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &7284947795649100359
@@ -3654,10 +3654,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7459470144710095943}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!54 &6649915074872946879 stripped
@@ -3749,10 +3749,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2557540019717522098}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &2496908338617582524
@@ -3765,10 +3765,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5924139198618891290}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &5892002101660900156
@@ -3781,10 +3781,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 1456321654883592207}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &2958717090492154362
@@ -3797,10 +3797,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 4289135993388130933}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &7525997848773182173 stripped
@@ -3889,10 +3889,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6687841261193768934}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &335623089557161351
@@ -3905,10 +3905,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5600209594312211777}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &5916481806435944887
@@ -3921,10 +3921,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6247684231110026845}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &7601296231101167022 stripped
@@ -4016,10 +4016,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5773225380739055960}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &4501888582897003159
@@ -4032,10 +4032,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8484951754068322451}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &1572248091898187319
@@ -4048,10 +4048,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 2166688580117218834}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &5311649964408876275
@@ -4064,10 +4064,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 4758574773464409551}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &7782838364786948959 stripped
@@ -4156,10 +4156,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 174997245167167186}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &4175473176190922567
@@ -4172,10 +4172,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8504272862978537929}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &5796511793111169125
@@ -4188,10 +4188,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5600209594312211777}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 1000
-  m_BreakTorque: 1000
+  m_BreakForce: 120
+  m_BreakTorque: 120
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &7962977912164090142 stripped
@@ -4283,10 +4283,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7803956762926171133}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &7304518364849925578
@@ -4299,10 +4299,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5728627659414301492}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &778117235299020336
@@ -4315,10 +4315,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7459470144710095943}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &2895846855391275438
@@ -4331,10 +4331,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6687841261193768934}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 750
-  m_BreakTorque: 750
+  m_BreakForce: 90
+  m_BreakTorque: 90
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &7984514260686960993 stripped
@@ -4426,10 +4426,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5773225380739055960}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &1988472424084657467
@@ -4442,10 +4442,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 8135393660180438217}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &3542496705750461739
@@ -4458,10 +4458,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 7831213144906898182}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &8950431365531943767
@@ -4474,10 +4474,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 6061038968883471517}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 3000
-  m_BreakTorque: 3000
+  m_BreakForce: 300
+  m_BreakTorque: 300
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!4 &9133761965262145059 stripped
@@ -4577,10 +4577,10 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5924139198618891290}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!138 &6676886840714276492
@@ -4593,9 +4593,9 @@ FixedJoint:
   serializedVersion: 1
   m_ConnectedBody: {fileID: 5728627659414301492}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: 8000
-  m_BreakTorque: 8000
+  m_BreakForce: 600
+  m_BreakTorque: 600
   m_EnableCollision: 0
-  m_EnablePreprocessing: 1
+  m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
