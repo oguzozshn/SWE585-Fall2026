@@ -53,3 +53,6 @@ Thumbs.db
 /HomeWork3/PLAN.md
 /HomeWork3/PLAN*.pdf
 /HomeWork3/Docs/*.docx
+
+# Term project guides and drafts (working notes, not shared)
+/TermProject/**/*.pdf
