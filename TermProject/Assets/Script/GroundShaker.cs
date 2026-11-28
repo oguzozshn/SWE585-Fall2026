@@ -5,9 +5,11 @@ using UnityEngine.InputSystem;
 public class GroundShaker : MonoBehaviour
 {
     [SerializeField] private Vector3 shakeAxis = Vector3.right;
-    [SerializeField] private float amplitude = 1f;
-    [SerializeField] private float frequency = 1.5f;
-    [SerializeField] private float duration = 20f;
+    // Fixed experiment input: peak acceleration = amplitude * (2 * pi * frequency)^2, about 18 g.
+    // Deliberately extreme, a stress test rather than a realistic earthquake.
+    [SerializeField] private float amplitude = 0.5f;   // metres
+    [SerializeField] private float frequency = 3f;     // Hz
+    [SerializeField] private float duration = 15f;     // seconds
 
     private Rigidbody body;
     private Vector3 startPosition;

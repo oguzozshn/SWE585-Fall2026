@@ -155,7 +155,7 @@ public class FrameBuildingSpawner : EditorWindow
                 var x = bounds.center.x + (col - (bestCols - 1) * 0.5f) * cellSize;
                 var z = bounds.center.z + (row - (bestRows - 1) * 0.5f) * cellSize;
 
-                // Ground is tilted 0.5 degrees, so ask the collider for the local surface height.
+                // Ask the collider for the local surface height, so the layout also works on a rotated ground.
                 var local = ground.transform.InverseTransformPoint(new Vector3(x, 0f, z));
                 local.y = surfaceY;
                 var y = ground.transform.TransformPoint(local).y;
@@ -203,7 +203,7 @@ public class FrameBuildingSpawner : EditorWindow
     /// <summary>
     /// The ground joints live in the scene (a prefab cannot reference Ground), so a
     /// generated building needs its own four column-to-ground joints, otherwise it
-    /// slides on the tilted ground.
+    /// slides on the shaking ground instead of moving with it.
     /// </summary>
     private static void AttachToGround(GameObject building, Rigidbody groundBody)
     {
