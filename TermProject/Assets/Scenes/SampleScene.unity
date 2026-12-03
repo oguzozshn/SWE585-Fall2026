@@ -18029,6 +18029,7 @@ GameObject:
   - component: {fileID: 2052735617}
   - component: {fileID: 2052735616}
   - component: {fileID: 2052735618}
+  - component: {fileID: 2052735619}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -18077,6 +18078,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StructureCounter
   buildingPrefix: Low
   sampleInterval: 0.5
+--- !u!114 &2052735619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052735615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f0c08ca624502645935b1de633b7d1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsMetricsLogger
+  shaker: {fileID: 126720931}
+  counter: {fileID: 2052735618}
+  physicsMarker: Physics.Simulate
 --- !u!1 &2054465828 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7338961377501532566, guid: fb26db1506c09e749b6d6d3341eb753f, type: 3}
