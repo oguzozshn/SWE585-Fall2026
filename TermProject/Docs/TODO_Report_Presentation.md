@@ -27,6 +27,16 @@ Each item: what to say, and why it happened, so the reason is not lost before th
 - **Decision:** kept as a finding on purpose, not fixed. The "intact" phase therefore means "before the shake", not "no broken joints".
 - **Not yet checked:** a diagnostic script that counts the broken joints by type (wall–column, column–column, ...) would confirm the cause.
 
+### A freshly loaded kinematic ground wakes the sleeping buildings
+- **Say:** wake on demand first failed. In `Load_020` the buildings stayed awake and lost joints like the baseline. In `Load_004` it sometimes worked: all asleep and no joint lost at rest.
+- **Why (measured with `SleepProbe`, `Load_020`):**
+  - `Sleep()` works: all 1625 bodies are asleep in the same frame.
+  - After the first physics step all of them are awake again. No joint has broken yet.
+  - The kinematic ground counts as awake for its first two steps after the scene loads, because PhysX starts every new body awake for a short time. It is jointed to every building (4 column joints each), so it wakes them all.
+  - From step 3 the ground sleeps, but the buildings are awake by then, and their joints start breaking.
+- **Fix:** `WakeOnDemand` repeats `Sleep()` before each physics step until the ground is asleep (2–3 steps). No joint breaks during those steps.
+- **Also shows:** when buildings stay asleep at rest, they lose no joints (`Load_004`: 784/784). The at-rest joint loss comes from simulating the standing buildings.
+
 ### The breaking point is a cliff, not a slope
 - **Say:** shake-phase results of the baseline (development build, 5 runs, first second dropped):
 
