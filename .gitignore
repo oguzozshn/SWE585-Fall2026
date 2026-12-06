@@ -56,3 +56,5 @@ Thumbs.db
 
 # Term project guides and drafts (working notes, not shared)
 /TermProject/**/*.pdf
+
+/TermProject/Results/
