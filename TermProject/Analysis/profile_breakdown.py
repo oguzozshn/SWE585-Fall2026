@@ -23,6 +23,8 @@ import matplotlib
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from analyze import SWEEPS, SWEEP_CONDITIONS
+
 matplotlib.use("Agg")
 # Adding a few columns to the wide marker tables is fine; pandas warns about it needlessly.
 warnings.simplefilter("ignore", pd.errors.PerformanceWarning)
@@ -84,7 +86,8 @@ def summarise(frames: pd.DataFrame) -> pd.DataFrame:
 
 
 def conditions_in(table):
-    present = set(table["condition"])
+    """Optimization conditions only; the parameter sweep has its own chart."""
+    present = set(table["condition"]) - SWEEP_CONDITIONS
     return [c for c in ORDER if c in present] + sorted(present - set(ORDER))
 
 
@@ -169,6 +172,46 @@ def counters_timeline(frames, out, load, conditions=("Baseline", "All")):
     plt.close(fig)
 
 
+def sweep_per_step(table, out, load, phase="shake"):
+    """Profiler view of the parameter sweep: the real time of one physics step, split into
+    its stages, for every level of every parameter. Together with the steps per frame
+    (analyze.py) this shows whether a parameter changes the cost of a step or the number of
+    steps."""
+    part = table[(table["load"] == load) & (table["phase"] == phase)].set_index("condition")
+    fig, ax = plt.subplots(figsize=(13, 5))
+    x, labels, centers, position = [], [], [], 0.0
+    bottoms = {}
+    for parameter, levels in SWEEPS.items():
+        start = position
+        for condition, value in levels:
+            if condition in part.index:
+                x.append(position)
+                labels.append(value + ("*" if condition == "Baseline" else ""))
+                bottoms[position] = (condition, 0.0)
+            position += 1
+        centers.append(((start + position - 1) / 2, parameter))
+        position += 0.8  # gap between parameters
+    for column, label, color in STAGES[:3]:
+        per_step = column.replace("[ms]", "[ms/step]")
+        values = [part.loc[bottoms[p][0], per_step] for p in x]
+        ax.bar(x, values, 0.8, bottom=[bottoms[p][1] for p in x], label=label, color=color,
+               edgecolor="white", linewidth=1)
+        bottoms = {p: (bottoms[p][0], bottoms[p][1] + v) for p, v in zip(x, values)}
+    for p in x:
+        ax.text(p, bottoms[p][1], f"{bottoms[p][1]:.0f}", ha="center", va="bottom", fontsize=8)
+    ax.set_xticks(x, labels, fontsize=8.5)
+    for center, parameter in centers:
+        ax.text(center, -0.11, parameter.replace(" (", "\n("), transform=ax.get_xaxis_transform(),
+                ha="center", va="top", fontsize=9.5)
+    style(ax, f"Real time of one physics step per parameter level ({load} buildings, {phase}; * = project value)",
+          "ms per physics step")
+    ax.set_ylim(0, max(b for _, b in bottoms.values()) * 1.25)  # room for the legend
+    ax.legend(frameon=False, fontsize=9, loc="upper center", ncol=3)
+    fig.tight_layout()
+    fig.savefig(out / f"profiler_sweep_per_step_{load}.png", dpi=150)
+    plt.close(fig)
+
+
 def memory_vs_load(table, out, phase="after"):
     present = [c for c in MEMORY if c in table]
     fig, ax = plt.subplots(figsize=(8, 4.5))
@@ -199,6 +242,9 @@ if __name__ == "__main__":
     per_step_vs_load(table, out_dir, "Baseline")
     counters_timeline(frames, out_dir, biggest)
     memory_vs_load(table, out_dir)
+    if SWEEP_CONDITIONS & set(table["condition"]):
+        for load in sorted(table.loc[table["condition"].isin(SWEEP_CONDITIONS), "load"].unique()):
+            sweep_per_step(table, out_dir, int(load))
 
     shake = table[table["phase"] == "shake"]
     columns = ["load", "condition", "frameMs", "physicsSteps"] + [c for c, _, _ in STAGES] + \

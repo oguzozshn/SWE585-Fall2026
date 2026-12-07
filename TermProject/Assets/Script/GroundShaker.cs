@@ -14,7 +14,10 @@ public class GroundShaker : MonoBehaviour
     private bool isShaking;
     private bool hasShaken;
     public bool IsShaking => isShaking;
-    public bool HasShaken => hasShaken;    private void Awake()
+    public bool HasShaken => hasShaken;
+    // Set by the parameter sweep (ParameterOverrides) before the shake starts.
+    public float Amplitude { get => amplitude; set => amplitude = value; }
+    private void Awake()
     {
         body = GetComponent<Rigidbody>();
         body.isKinematic = true;

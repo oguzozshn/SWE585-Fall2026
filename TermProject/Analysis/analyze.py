@@ -19,6 +19,7 @@ from pathlib import Path
 
 import matplotlib
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import pandas as pd
 
 matplotlib.use("Agg")
@@ -29,7 +30,21 @@ PHASES = ["intact", "shake", "after"]
 ORDER = ["Baseline", "Settings", "WakeOnDemand", "DebrisFreezer", "BudgetGovernor", "All"]
 COLORS = {"Baseline": "#8a8a8a", "Settings": "#257de0", "WakeOnDemand": "#f47230",
           "DebrisFreezer": "#00b894", "BudgetGovernor": "#f2a600", "All": "#ee7fac"}
-METRICS = ["frameMs", "cpuMs", "gpuMs", "physicsMs", "otherMs", "physicsSteps", "awakeBodies"]
+METRICS = ["frameMs", "cpuMs", "gpuMs", "physicsMs", "otherMs", "physicsSteps", "awakeBodies",
+           "memoryMB"]  # memoryMB only in runs from the parameter-sweep build on
+
+# One-factor-at-a-time parameter sweep (80 and 120 buildings): for every parameter, the
+# conditions and the parameter value each one uses. Baseline is the project value.
+SWEEPS = {
+    "Fixed timestep (s)": [("Step10ms", "0.01"), ("Baseline", "0.02"), ("Step30ms", "0.03")],
+    "Solver iterations": [("Iter2", "2"), ("Baseline", "6"), ("Iter12", "12")],
+    "Maximum allowed timestep (s)": [("MaxStep100ms", "0.1"), ("Baseline", "0.333")],
+    "Sleep threshold": [("Baseline", "0.005"), ("Sleep050", "0.05")],
+    "Joint break force (x project)": [("Break050", "0.5"), ("Baseline", "1"), ("Break200", "2")],
+    "Shake amplitude (m)": [("Shake025", "0.25"), ("Baseline", "0.5"), ("Shake100", "1.0")],
+}
+SWEEP_CONDITIONS = {c for levels in SWEEPS.values() for c, _ in levels} - {"Baseline"}
+LOAD_COLORS = {80: "#257de0", 120: "#d03b3b"}
 
 
 def load_runs(folder: Path) -> pd.DataFrame:
@@ -39,6 +54,9 @@ def load_runs(folder: Path) -> pd.DataFrame:
         if not match:
             continue
         data = pd.read_csv(path)
+        # Joints in the first logged frame, before the warm-up cut. Weak joints can already
+        # break in the first physics step, so joints_per_run takes the largest value per load.
+        data["jointsFirstFrame"] = data["intactJoints"].iloc[0]
         data = data[data["time"] >= WARMUP_SECONDS].copy()
         # 0 means the GPU time was not available for that frame; a few frames report a
         # corrupt value of billions of ms, which no real frame can take.
@@ -57,7 +75,7 @@ def load_runs(folder: Path) -> pd.DataFrame:
 
 def per_run(frames: pd.DataFrame) -> pd.DataFrame:
     keys = ["load", "condition", "run", "phase"]
-    runs = frames.groupby(keys)[METRICS].mean()
+    runs = frames.groupby(keys)[[m for m in METRICS if m in frames]].mean()
     runs["p95FrameMs"] = frames.groupby(keys)["frameMs"].quantile(0.95)
     # FPS from the mean frame time (averaging per-frame FPS would overweight fast frames).
     runs["fps"] = 1000.0 / runs["frameMs"]
@@ -73,12 +91,14 @@ def summarise(runs: pd.DataFrame) -> pd.DataFrame:
 
 def joints_per_run(frames: pd.DataFrame) -> pd.DataFrame:
     """Intact joints when the shake starts and at the end of the run (collapse result)."""
+    total = frames.groupby("load")["jointsFirstFrame"].max()  # joints in the scene
     rows = []
     for (load, condition, run), d in frames.groupby(["load", "condition", "run"]):
         shake = d[d["phase"] == "shake"]
         rows.append({"load": load, "condition": condition, "run": run,
                      "jointsAtShake": shake["intactJoints"].iloc[0] if len(shake) else float("nan"),
-                     "jointsAtEnd": d["intactJoints"].iloc[-1]})
+                     "jointsAtEnd": d["intactJoints"].iloc[-1],
+                     "jointsLeftPct": 100.0 * d["intactJoints"].iloc[-1] / total[load]})
     joints = pd.DataFrame(rows)
     table = joints.drop(columns="run").groupby(["load", "condition"]).agg(["median", "min", "max"])
     table.columns = [f"{metric}_{stat}" for metric, stat in table.columns]
@@ -92,7 +112,8 @@ def spread(rows: pd.DataFrame, metric: str) -> list[list[float]]:
 
 
 def conditions_in(table: pd.DataFrame) -> list[str]:
-    present = set(table["condition"])
+    """Optimization conditions only; the parameter sweep has its own charts."""
+    present = set(table["condition"]) - SWEEP_CONDITIONS
     return [c for c in ORDER if c in present] + sorted(present - set(ORDER))
 
 
@@ -232,6 +253,69 @@ def timeline(frames, load, out):
     plt.close(fig)
 
 
+SWEEP_METRICS = [
+    # column, table, y label, log scale
+    ("fps", "table", "FPS during the shake", True),
+    ("physicsSteps", "table", "Physics steps per frame (shake)", False),
+    ("physicsMs", "table", "Physics.Simulate ms per frame (shake)", True),
+    ("jointsLeftPct", "joints", "Joints intact at the end (%)", False),
+]
+
+
+def sweep_table(table, joints):
+    """One row per parameter level and load: medians and ranges of the sweep metrics."""
+    shake = table[table["phase"] == "shake"]
+    rows = []
+    for parameter, levels in SWEEPS.items():
+        for load in sorted(LOAD_COLORS):
+            for condition, value in levels:
+                row = {"parameter": parameter, "value": value, "condition": condition, "load": load}
+                for metric, source, _, _ in SWEEP_METRICS:
+                    data = shake if source == "table" else joints
+                    match = data[(data["load"] == load) & (data["condition"] == condition)]
+                    for stat in ("median", "min", "max"):
+                        row[f"{metric}_{stat}"] = match[f"{metric}_{stat}"].iloc[0] if len(match) else float("nan")
+                rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def sweep_charts(sweep, out):
+    """For every metric, one panel per parameter: the metric against the parameter level, with
+    one line per load. Baseline (the project value) is the level marked with a filled point."""
+    for metric, _, ylabel, log in SWEEP_METRICS:
+        fig, axes = plt.subplots(2, 3, figsize=(12, 6.5))
+        for ax, (parameter, levels) in zip(axes.flat, SWEEPS.items()):
+            part = sweep[sweep["parameter"] == parameter]
+            x = list(range(len(levels)))
+            for load, color in LOAD_COLORS.items():
+                rows = part[part["load"] == load].set_index("condition").reindex([c for c, _ in levels])
+                if rows[f"{metric}_median"].isna().all():
+                    continue
+                ax.errorbar(x, rows[f"{metric}_median"], yerr=spread(rows, metric), color=color,
+                            linewidth=2, marker="o", markersize=6, capsize=3, label=f"{load} buildings")
+                base = [i for i, (c, _) in enumerate(levels) if c == "Baseline"]
+                ax.plot(base, rows[f"{metric}_median"].iloc[base], "o", color="white",
+                        markeredgecolor=color, markersize=9, markeredgewidth=2)
+            ax.set_xticks(x, [v + ("\n(project)" if c == "Baseline" else "") for c, v in levels])
+            if log:
+                ax.set_yscale("log")
+                # Plain numbers at 1-2-5 steps (2, 5, 10, 20 ...) instead of 2x10^0 labels.
+                ax.yaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, subs=(1, 2, 5)))
+                ax.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
+                ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+            else:
+                # From zero, so a small change does not look large.
+                ax.set_ylim(bottom=0)
+            style(ax, parameter, "")
+            ax.title.set_fontsize(10.5)
+        axes[0][0].legend(frameon=False, fontsize=9)
+        fig.suptitle(f"{ylabel}: one parameter changed at a time (median of runs, range bars)",
+                     x=0.01, ha="left", fontsize=12)
+        fig.tight_layout()
+        fig.savefig(out / f"sweep_{metric}.png", dpi=150)
+        plt.close(fig)
+
+
 if __name__ == "__main__":
     results = Path(sys.argv[1])
     out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else results / "analysis"
@@ -257,6 +341,11 @@ if __name__ == "__main__":
     joints = joints_per_run(frames)
     joints.to_csv(out_dir / "joints.csv", index=False, float_format="%.1f")
     joints_chart(joints, out_dir, biggest)
+
+    if SWEEP_CONDITIONS & set(table["condition"]):
+        sweep = sweep_table(table, joints)
+        sweep.to_csv(out_dir / "sweep_summary.csv", index=False, float_format="%.3f")
+        sweep_charts(sweep, out_dir)
 
     shake = table[table["phase"] == "shake"]
     print(shake[["load", "condition", "fps_median", "fps_min", "fps_max", "physicsMs_median",

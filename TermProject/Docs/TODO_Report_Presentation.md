@@ -303,6 +303,49 @@ Each source below: what it says (paraphrased) and which of our results it suppor
   - 5 runs per scene, started by the automatic runner.
 - **Why:** background programs and CPU frequency changes would add noise that is not caused by the experiment parameters.
 
+### Parameter sweep: one factor at a time, shuffled run order (decided 7 Dec)
+- **Say:**
+  - The six optimization conditions run at every load, 5 runs each.
+  - At 80 and 120 buildings, ten parameter conditions also run. Each one changes one parameter from the project value, and Baseline is the middle level:
+    - fixed timestep 0.01 / **0.02** / 0.03 s;
+    - solver iterations 2 / **6** / 12;
+    - maximum allowed timestep 0.1 / **0.333** s;
+    - sleep threshold **0.005** / 0.05;
+    - joint break force ×0.5 / **×1** / ×2;
+    - shake amplitude 0.25 / **0.5** / 1.0 m.
+  - Within each scene, all (condition, run) pairs run in a shuffled order with a fixed seed (`OptimizationSwitchboard`).
+  - Code: `ParameterOverrides` applies the levels. The conditions are set in `Tools/Earthquake/Set Up Optimizations`.
+- **Why:**
+  - The old `Settings` condition changed four parameters together. That shows the combined gain, not which parameter causes it. The rubric asks for every relevant parameter to be varied.
+  - One factor at a time keeps the run count manageable: 250 runs instead of a full factorial design.
+  - Runs drift slower during a session as the machine heats up. In the M3 order, every condition ran in one fixed block, so the drift biased the late conditions. Shuffling spreads the drift over all conditions.
+- **Fixed on purpose (say why):**
+  - Element granularity and building types stay fixed. They define the load per building, and the building count already varies the load.
+  - Solver type and broadphase type stay at the project values; they are not part of this sweep.
+
+### Parameter sweep results (7 Dec, 250 runs, shuffled, median of 5)
+- Data: `Builds/Results` (the M3 runs are in `Builds/Results_M3`; the M3 charts are in git at commit 2843798). Charts: `Analysis/out/sweep_*.png`, `Analysis/out/profile/profiler_sweep_per_step_*.png`. Table: `Analysis/out/sweep_summary.csv`.
+- Shake FPS at 120 buildings (80 in brackets); Baseline 3.8 (68):
+  - fixed timestep 0.01 → 1.6 (3.7), 0.03 → 26.2 (121). At 80 buildings a 10 ms step alone starts the spiral of death: 21.8 steps per frame.
+  - maximum allowed timestep 0.1 → 8.9 (68). It caps the catch-up steps (4.7 instead of 11.1 per frame). No effect at 80, where there is no spiral.
+  - solver iterations 2 / 12 → 4.0 / 4.1; sleep threshold 0.05 → 3.9; break force ×0.5 / ×2 → 4.0 / 4.2: no real effect on FPS.
+  - shake amplitude 0.25 → 6.2, 1.0 → 3.5: a weaker earthquake moves fewer bodies, so it costs less.
+- Optimizations at 120: BudgetGovernor 32.3, All 30.1, Settings 22.4, WakeOnDemand 3.4, DebrisFreezer 3.7 (the last two only act outside the shake).
+- **Explain (Profiler):** one physics step costs about 23 ms at 120 buildings for every parameter level (`profiler_sweep_per_step_120.png`). The parameters change the number of steps per frame, not the cost of a step. Even 2 → 12 solver iterations changes a step by only a few ms, because contact generation (narrowphase), not the solver, dominates the step.
+- **Explain (behaviour trade-off):** the cheaper settings also change the collapse. Joints intact at the end (120 buildings): timestep 0.01 / 0.02 / 0.03 → 1.1 / 6.4 / 12.0 %; solver iterations 2 / 6 / 12 → 12.7 / 6.4 / 3.9 %. Less solver work per simulated second makes the joints softer, so they see smaller forces and break less. A faster setting is therefore not free: the buildings collapse less.
+- **Explain (break force):** at ×2 almost no joints break at rest (120: 22 554 of 23 520 intact when the shake starts, against 19 282 at ×1). This supports the explanation of the 18 % loss at rest: the weak wall and beam joints are overloaded by gravity alone.
+- **Caveat for the maximum allowed timestep:** capping the steps makes the simulation run slower than real time (slow motion) while the load is too high. The FPS gain is paid in simulated time.
+
+### Per-body solver and sleep values leaked between conditions (found 7 Dec, fixed)
+- **Say:** in the M3 runs, the first run after a `Settings` or `All` condition started with that condition's per-body values: 4 solver iterations and a 0.05 sleep threshold, instead of 6 and 0.005.
+  - In M3 this hit run 1 of `WakeOnDemand` (after `Settings`) and run 1 of the next scene's `Baseline` (after `All`).
+  - The switchboard now resets every body to the project values before each run.
+- **Why:**
+  - A Rigidbody copies `Physics.defaultSolverIterations` and `Physics.sleepThreshold` when it is created.
+  - The scene's bodies are created before the switchboard's `Awake` restores the global defaults. So they still get the previous condition's values.
+  - The new player logs every reset ("326 bodies had another condition's solver or sleep values" in Load_004). The line appears only right after `Settings` and `All`.
+- **Effect:** only 1 of the 5 runs per affected cell was affected, and the tables use the median, so the M3 numbers barely move. The shuffled re-measurement does not have this problem.
+
 ## Solution options considered (presentation slide + report section)
 
 Show the whole option space first, then why four were chosen.

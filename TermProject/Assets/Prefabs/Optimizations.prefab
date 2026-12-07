@@ -117,31 +117,209 @@ MonoBehaviour:
     wakeOnDemand: 0
     debrisFreezer: 0
     budgetGovernor: 0
+    minimumLoad: 0
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
   - name: Settings
     physicsSettings: 1
     wakeOnDemand: 0
     debrisFreezer: 0
     budgetGovernor: 0
+    minimumLoad: 0
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
   - name: WakeOnDemand
     physicsSettings: 0
     wakeOnDemand: 1
     debrisFreezer: 0
     budgetGovernor: 0
+    minimumLoad: 0
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
   - name: DebrisFreezer
     physicsSettings: 0
     wakeOnDemand: 0
     debrisFreezer: 1
     budgetGovernor: 0
+    minimumLoad: 0
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
   - name: BudgetGovernor
     physicsSettings: 0
     wakeOnDemand: 0
     debrisFreezer: 0
     budgetGovernor: 1
+    minimumLoad: 0
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
   - name: All
     physicsSettings: 1
     wakeOnDemand: 1
     debrisFreezer: 1
     budgetGovernor: 1
+    minimumLoad: 0
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
+  - name: Step10ms
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0.01
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
+  - name: Step30ms
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0.03
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
+  - name: Iter2
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 2
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
+  - name: Iter12
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 12
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
+  - name: MaxStep100ms
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0.1
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0
+  - name: Sleep050
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0.05
+      breakForceScale: 0
+      shakeAmplitude: 0
+  - name: Break050
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0.5
+      shakeAmplitude: 0
+  - name: Break200
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 2
+      shakeAmplitude: 0
+  - name: Shake025
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 0.25
+  - name: Shake100
+    physicsSettings: 0
+    wakeOnDemand: 0
+    debrisFreezer: 0
+    budgetGovernor: 0
+    minimumLoad: 80
+    parameters:
+      fixedTimestep: 0
+      maximumAllowedTimestep: 0
+      solverIterations: 0
+      sleepThreshold: 0
+      breakForceScale: 0
+      shakeAmplitude: 1
   physicsSettings: {fileID: 1802213835157713901}
   wakeOnDemand: {fileID: 763136853666799761}
   debrisFreezer: {fileID: 6458302618457936129}

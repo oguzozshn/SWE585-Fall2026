@@ -10,6 +10,8 @@ public class ExperimentRunner : MonoBehaviour
     [SerializeField] private float intactTime = 2f;
     [SerializeField] private float afterShakeTime = 10f;
     private static int runIndex;
+    // The profiling pass needs one run per scene and condition.
+    public int RunsPerScene => ProfilerBreakdownLogger.Active ? 1 : runsPerScene;
     // Optional: when the scene has one, every run is repeated for each optimization condition.
     private OptimizationSwitchboard switchboard;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -38,26 +40,32 @@ public class ExperimentRunner : MonoBehaviour
         yield return new WaitUntil(() => shaker.HasShaken);
         yield return new WaitForSeconds(afterShakeTime);
         string condition = switchboard != null ? "_" + switchboard.CurrentName : "";
-        string runName = $"{scene.name}{condition}_run{runIndex + 1}";
+        int runNumber = switchboard != null ? switchboard.CurrentRun : runIndex + 1;
+        string runName = $"{scene.name}{condition}_run{runNumber}";
         metricsLogger.EndRecording($"{ProfilerBreakdownLogger.FilePrefix}{runName}.csv");
         if (profiler != null)
         {
             profiler.End(runName);
         }
-        runIndex++;
-        // The profiling pass needs one run per scene and condition.
-        int runs = ProfilerBreakdownLogger.Active ? 1 : runsPerScene;
-        if (runIndex < runs)
+        // With a switchboard, its shuffled schedule decides the next condition and run of this
+        // scene; only after its last entry does the next scene start.
+        if (switchboard != null)
         {
-            SceneManager.LoadScene(scene.buildIndex);
-            yield break;
+            if (switchboard.Advance())
+            {
+                SceneManager.LoadScene(scene.buildIndex);
+                yield break;
+            }
         }
-        runIndex = 0;
-        // Order: scene -> condition -> run. Only after the last condition does the next scene start.
-        if (switchboard != null && switchboard.NextCondition())
+        else
         {
-            SceneManager.LoadScene(scene.buildIndex);
-            yield break;
+            runIndex++;
+            if (runIndex < RunsPerScene)
+            {
+                SceneManager.LoadScene(scene.buildIndex);
+                yield break;
+            }
+            runIndex = 0;
         }
         int next = scene.buildIndex + 1;
         if (next < SceneManager.sceneCountInBuildSettings)

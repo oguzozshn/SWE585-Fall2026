@@ -14,21 +14,59 @@ public static class OptimizationsSetup
     private const string SourceScene = "Assets/Scenes/SampleScene.unity";
     private const string ObjectName = "Optimizations";
 
-    // name, physics settings, wake on demand, debris freezer, budget governor
-    private static readonly (string name, bool settings, bool wake, bool freeze, bool governor)[] Conditions =
+    // The one-factor-at-a-time sweep runs only where the challenge shows (80 and 120 buildings).
+    private const int SweepMinimumLoad = 80;
+
+    // Optimization conditions run at every load; parameter conditions change one parameter from
+    // the project value (Baseline is the middle level of each sweep). Names: letters and digits.
+    private static OptimizationSwitchboard.Condition[] CreateConditions()
     {
-        ("Baseline", false, false, false, false),
-        ("Settings", true, false, false, false),
-        ("WakeOnDemand", false, true, false, false),
-        ("DebrisFreezer", false, false, true, false),
-        ("BudgetGovernor", false, false, false, true),
-        ("All", true, true, true, true),
-    };
+        return new[]
+        {
+            Optimization("Baseline", false, false, false, false),
+            Optimization("Settings", true, false, false, false),
+            Optimization("WakeOnDemand", false, true, false, false),
+            Optimization("DebrisFreezer", false, false, true, false),
+            Optimization("BudgetGovernor", false, false, false, true),
+            Optimization("All", true, true, true, true),
+
+            Parameter("Step10ms", p => p.fixedTimestep = 0.01f),          // project 0.02
+            Parameter("Step30ms", p => p.fixedTimestep = 0.03f),
+            Parameter("Iter2", p => p.solverIterations = 2),              // project 6
+            Parameter("Iter12", p => p.solverIterations = 12),
+            Parameter("MaxStep100ms", p => p.maximumAllowedTimestep = 0.1f), // project 0.333
+            Parameter("Sleep050", p => p.sleepThreshold = 0.05f),         // project 0.005
+            Parameter("Break050", p => p.breakForceScale = 0.5f),         // project x1
+            Parameter("Break200", p => p.breakForceScale = 2f),
+            Parameter("Shake025", p => p.shakeAmplitude = 0.25f),         // scene 0.5 m
+            Parameter("Shake100", p => p.shakeAmplitude = 1f),
+        };
+    }
+
+    private static OptimizationSwitchboard.Condition Optimization(string name, bool settings, bool wake,
+        bool freeze, bool governor)
+    {
+        return new OptimizationSwitchboard.Condition
+        {
+            name = name,
+            physicsSettings = settings,
+            wakeOnDemand = wake,
+            debrisFreezer = freeze,
+            budgetGovernor = governor,
+        };
+    }
+
+    private static OptimizationSwitchboard.Condition Parameter(string name, System.Action<ParameterOverrides> set)
+    {
+        var condition = new OptimizationSwitchboard.Condition { name = name, minimumLoad = SweepMinimumLoad };
+        set(condition.parameters);
+        return condition;
+    }
 
     [MenuItem("Tools/Earthquake/Set Up Optimizations")]
     public static void SetUp()
     {
-        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
         {
             return;
         }
@@ -73,18 +111,8 @@ public static class OptimizationsSetup
         boardSettings.FindProperty("debrisFreezer").objectReferenceValue = freezer;
         boardSettings.FindProperty("budgetGovernor").objectReferenceValue = governor;
 
-        SerializedProperty list = boardSettings.FindProperty("conditions");
-        list.arraySize = Conditions.Length;
-        for (int i = 0; i < Conditions.Length; i++)
-        {
-            SerializedProperty item = list.GetArrayElementAtIndex(i);
-            item.FindPropertyRelative("name").stringValue = Conditions[i].name;
-            item.FindPropertyRelative("physicsSettings").boolValue = Conditions[i].settings;
-            item.FindPropertyRelative("wakeOnDemand").boolValue = Conditions[i].wake;
-            item.FindPropertyRelative("debrisFreezer").boolValue = Conditions[i].freeze;
-            item.FindPropertyRelative("budgetGovernor").boolValue = Conditions[i].governor;
-        }
         boardSettings.ApplyModifiedPropertiesWithoutUndo();
+        board.SetConditions(CreateConditions());
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(temp, PrefabPath);
         Object.DestroyImmediate(temp);
