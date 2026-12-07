@@ -24,16 +24,30 @@ public class ExperimentRunner : MonoBehaviour
             yield break;
         }
         switchboard = FindAnyObjectByType<OptimizationSwitchboard>();
+        Scene scene = SceneManager.GetActiveScene();
+        string conditionName = switchboard != null ? switchboard.CurrentName : "Baseline";
         metricsLogger.BeginRecording();
+        // Profiling pass (player started with -profile): also record the profiler marker breakdown.
+        ProfilerBreakdownLogger profiler = ProfilerBreakdownLogger.Instance;
+        if (profiler != null)
+        {
+            profiler.Begin(scene.name, conditionName);
+        }
         yield return new WaitForSeconds(intactTime);
         shaker.StartShake();
         yield return new WaitUntil(() => shaker.HasShaken);
         yield return new WaitForSeconds(afterShakeTime);
-        Scene scene = SceneManager.GetActiveScene();
         string condition = switchboard != null ? "_" + switchboard.CurrentName : "";
-        metricsLogger.EndRecording($"{scene.name}{condition}_run{runIndex + 1}.csv");
+        string runName = $"{scene.name}{condition}_run{runIndex + 1}";
+        metricsLogger.EndRecording($"{ProfilerBreakdownLogger.FilePrefix}{runName}.csv");
+        if (profiler != null)
+        {
+            profiler.End(runName);
+        }
         runIndex++;
-        if (runIndex < runsPerScene)
+        // The profiling pass needs one run per scene and condition.
+        int runs = ProfilerBreakdownLogger.Active ? 1 : runsPerScene;
+        if (runIndex < runs)
         {
             SceneManager.LoadScene(scene.buildIndex);
             yield break;

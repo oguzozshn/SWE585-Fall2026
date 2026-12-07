@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Rationale | 15 % | Why the challenge matters in game programming; case analysis from forums, blogs, papers | Argument written (Phase I); sources collected 7 Dec (see "Rationale: sources and case analysis") | Reddit case and Battlefield 4 Levolution links still missing |
 | Experiment Design | 35 % | Scene shows the behaviour; all relevant parameters chosen and variable; enough objects easily added; optimizations included | Scene and phases ✓; load 4–120 ✓; generator + Build Load Scenes ✓; 4 optimizations as switchable conditions ✓ | `Settings` changes 4 parameters at once, so their effects cannot be separated. Break force, solver iterations and shake strength are fixed: say why |
-| Performance Evaluation | 30 % | Metrics, methods/tools, **effective Profiler use**, challenge shown numerically in system resources | FPS, CPU, GPU, Physics.Simulate, steps, awake bodies, joints; own logger + ProfilerRecorder + FrameTimingManager; 150 + 25 runs | **Profiler use is thin** (one early screenshot). **Memory not measured** (it was in the Phase I plan). Hidden ~5 ms/step not yet named |
+| Performance Evaluation | 30 % | Metrics, methods/tools, **effective Profiler use**, challenge shown numerically in system resources | FPS, CPU, GPU, Physics.Simulate, steps, awake bodies, joints; own logger + ProfilerRecorder + FrameTimingManager; 150 + 25 runs Profiling pass done 7 Dec (all scenes and conditions, ~50 markers + counters + memory, 4 `.raw` captures; see "Profiling pass"). Remaining: a Profiler window screenshot from a `.raw` capture for the slides; memory only from the profiling pass so far |
 | Report | 20 % | Figures and tables showing the effect of the parameters on the challenge; technical explanation of the results | 8 charts + summary and joints tables from `analyze.py` (7 Dec: log-scale FPS, per phase, steps per frame, frame breakdown, joints); explanations collected in this file | Per-parameter charts wait for the split `Settings` re-measurement |
 
 ### Plan to close the gaps (decided 7 Dec)
@@ -19,10 +19,7 @@
    - frame time split into Physics.Simulate and the rest;
    - joints at shake start and end (collapse fidelity).
 2. Rationale sources: forum, blog and paper references for the case analysis.
-3. Profiler captures of `Load_120`, Baseline and All, for each phase:
-   - Hierarchy and Timeline screenshots;
-   - Memory module;
-   - name the hidden ~5 ms per step.
+3. ~~Profiler captures of `Load_120`~~ Done 7 Dec as a scripted profiling pass over every scene and condition (see "Profiling pass"). The hidden ~5 ms per step is `Physics.PublishResultsStage`.
 4. Slides.
 
 **After the presentation, for the report (22 Dec):**
@@ -69,7 +66,7 @@ Each source below: what it says (paraphrased) and which of our results it suppor
   - **Supports:** our steps-per-frame chart (Baseline jumps to ~10 steps per frame at 120 buildings) and two of our optimizations (`Settings` lowers the max allowed timestep to 0.1 s; the governor caps it further).
 - **Unity Manual, "Use Rigidbody sleeping to improve physics performance"** ([link](https://docs.unity.com/en-us/engine/current/manual/physics-section/physics-overview/physics-optimization/cpu/rigidbody-sleeping)).
   - Sleeping can drastically reduce CPU load when many objects are at rest; a sleeping body is left out of the simulation until a collision or force wakes it. Do not call `WakeUp` without need.
-  - **Supports:** `WakeOnDemand` (intact phase 72 → 193 FPS) and `DebrisFreezer` (after phase 13.6 → 153 FPS).
+  - **Supports:** `WakeOnDemand` (intact phase 71 → 191 FPS) and `DebrisFreezer` (after phase 14.3 → 154 FPS).
 - **NVIDIA PhysX SDK, "Rigid Body Dynamics" → Sleeping** ([link](https://nvidia-omniverse.github.io/PhysX/physx/latest/docs/RigidBodyDynamics.html)).
   - A body sleeps when its kinetic energy stays below a threshold for some time (a wake counter runs down). Touching an awake actor wakes a body. Kinematic actors affect bodies they touch or are jointed to.
   - **Supports:** our finding that the freshly loaded kinematic ground wakes the jointed buildings, and why one collapsing building wakes its neighbours.
@@ -148,33 +145,35 @@ Each source below: what it says (paraphrased) and which of our results it suppor
   - The cap is Maximum Allowed Timestep 0.333 s, which allows up to about 16 steps per frame.
 - **Possible addition:** a 100-building level would show where between 80 and 120 the cliff starts.
 
-### M3 results at 120 buildings (development build, 5 runs each, `Analysis/out/summary.csv`)
+### M3 results at 120 buildings (development build, median of 5 runs, `Analysis/out/summary.csv`)
 
 | Condition | Intact FPS | Shake FPS | After FPS | Shake physics ms | Shake steps/frame |
 |---|---|---|---|---|---|
-| Baseline | 72 | 4.4 | 13.6 | 176 | 10.1 |
-| Settings | 105 | 21.4 | 42.4 | 35 | 1.6 |
-| WakeOnDemand | 193 | 3.3 | 5.2 | 231 | 12.5 |
-| DebrisFreezer | 66 | 4.0 | 153 | 191 | 11.0 |
-| BudgetGovernor | 61 | 31.6 | 37.4 | 22 | 1.1 |
-| All | 212 | 28.4 | 57.7 | 26 | 1.0 |
+| Baseline | 71 | 4.3 | 14.3 | 181 | 10.4 |
+| Settings | 106 | 21.2 | 40.0 | 35 | 1.6 |
+| WakeOnDemand | 191 | 3.3 | 3.8 | 233 | 12.5 |
+| DebrisFreezer | 65 | 4.0 | 154 | 193 | 11.0 |
+| BudgetGovernor | 63 | 31.5 | 37.4 | 23 | 1.1 |
+| All | 212 | 28.5 | 57.4 | 26 | 1.0 |
+
+- **Median, not mean (decided 7 Dec).** Runs drift during a session: the machine heats up, so later runs are slower (baseline shake physics at 120 buildings: 152, 168, 181, 190, 188 ms). One outlying run moves the mean but not the median, so every table and chart uses the median of the 5 runs, and error bars show the range (slowest to fastest run). The median does not remove the order effect between conditions (Baseline always runs first); the shuffled re-measurement after the presentation removes it.
 
 - **Say:**
-  - Each optimization works in the phase it targets. Wake on demand helps the intact phase (72 → 193 FPS, 0 awake bodies). Debris freeze helps the after phase (13.6 → 153 FPS). The governor and the cheaper settings help the shake phase (4.4 → 31.6 and 21.4 FPS) by stopping the spiral of death (10 → about 1 step per frame).
+  - Each optimization works in the phase it targets. Wake on demand helps the intact phase (71 → 191 FPS, 0 awake bodies). Debris freeze helps the after phase (14.3 → 154 FPS). The governor and the cheaper settings help the shake phase (4.3 → 31.5 and 21.2 FPS) by stopping the spiral of death (10 → about 1 step per frame).
   - Only "All" is good in every phase.
   - The governor holds the frame at the 33 ms budget. The price is a slower simulation: run 1 lasted about 37 s instead of 28 s.
-- **Why wake on demand makes the shake worse (3.3 vs 4.4 FPS) and the after phase much worse (5.2 vs 13.6 FPS):**
+- **Why wake on demand makes the shake worse (3.3 vs 4.3 FPS) and the after phase much worse (3.8 vs 14.3 FPS):**
   - With sleeping buildings, no joint breaks at rest. The shake starts with 23 520 intact joints instead of about 19 100.
   - More joints and more standing mass to solve make the shake heavier.
   - The spiral of death then lasts past the end of the shake.
   - Lesson: an optimization that saves cost in one phase can move the cost to a later phase.
-- **Why debris freeze does nothing during the shake:** by design it starts only after the shake ends. Its shake physics time (191 ms) looks higher than the baseline's (176 ms), but that is a warm-up effect, not a freezer effect:
+- **Why debris freeze does nothing during the shake:** by design it starts only after the shake ends. Its shake physics time (median 193 ms) looks higher than the baseline's (median 181 ms), but that is a warm-up effect, not a freezer effect:
   - Baseline runs at 120 buildings: 152, 168, 181, 190, 188 ms, rising with each run.
   - Debris freeze runs: 190, 188, 193, 193, 193 ms.
   - The baseline's last three runs average about 186 ms.
   - The baseline is always the first condition per scene, so its first runs ran on a cooler, faster CPU.
 - **Method weakness to state:** conditions always run in the same order (Baseline first, All last), so warm-up and thermal state mix with the condition effect.
-  - Fix options: drop the first run of each condition as warm-up, or shuffle the condition order between runs (needs a re-run).
+  - Decided: the median for the current data (see above); the condition order is shuffled in the re-measurement after the presentation.
 - **Low loads (4–40 buildings) show no meaningful differences:**
   - Physics takes ≤ 1 ms there. FPS above 250 is dominated by other per-frame costs and noise.
   - Some conditions look slower there, for example the governor at 40 buildings: 244 vs 271 FPS.
@@ -229,7 +228,7 @@ Each source below: what it says (paraphrased) and which of our results it suppor
 - **The time outside Physics.Simulate (point 2) is about 4.6–5.4 ms per step at 120 buildings and 2.2–2.8 ms per step at 80.**
   - It grows with the total number of bodies (6 500 → 9 750), not with the awake ones: debris freeze, with only about 900 awake bodies, has the same 5 ms per step.
   - So it is per-step engine work over every Rigidbody, probably the transform sync and callbacks around each step.
-  - The exact Profiler marker is not identified yet: needs one Profiler capture of `Load_120`.
+  - Identified by the profiling pass (7 Dec): it is `Physics.PublishResultsStage` → `Physics.ReadTransforms` / `Physics.UpdateRigidbodies` (writing the simulated poses back to the Transforms). See "Profiling pass".
 - **Per-step cost follows the amount of intact structure (point 4).** Joints left at the end of the run (mean of 5) and shake cost per step at 120:
 
   | Condition | Joints at end | Cost per step |
@@ -261,6 +260,23 @@ Each source below: what it says (paraphrased) and which of our results it suppor
 - report the median instead of the mean;
 - or drop each group's first run;
 - and state the fixed condition order as a limitation.
+
+## Profiling pass (7 Dec): where the frame time goes
+
+**How:** `ProfilerBreakdownLogger` (new class) runs when the player starts with `TermProject.exe -profile`. It uses the Profiler API (`ProfilerRecorderHandle.GetAvailable` + `ProfilerRecorder`) to record, every frame, every marker of the Physics category, the main player loop markers, the physics counters and the memory counters. One run per scene and condition (30 runs, ~15 min). Output: `Builds/Results/Profile/*_markers.csv`, analysed by `Analysis/profile_breakdown.py` → `Analysis/out/profile/`. Baseline and All at 80 and 120 buildings also wrote binary Profiler captures (`.raw`, 0.35–0.63 GB each) that the Unity Profiler window can open.
+- **Why scripted, not screenshots:** a screenshot shows one frame of one run; the scripted pass gives the same Profiler data as numbers for every frame, scene and condition, so it can be charted and compared. The `.raw` files are still there for a Profiler window screenshot.
+- **Caveat:** the recorders and the `.raw` capture add overhead, and there is one run per cell. Use this pass to explain where the time goes; FPS results stay from the 150 normal runs. Frame times agree closely anyway (120 Baseline shake: 233 ms here vs 227 ms in the normal runs).
+
+**Findings:**
+- **One physics step at 120 buildings costs more real time than it simulates — the exact condition of the spiral of death.** Baseline, shake, ms per 20 ms step: 4 → 0.8, 20 → 3.0, 40 → 6.4, 80 → 14.4, **120 → 23.1**. At 80 a step fits inside 20 ms, so the loop keeps up (0.75 steps per frame). At 120 it does not, so every frame owes more steps than the last one, up to the Maximum Allowed Timestep (≈ 10 steps per frame). Chart: `profiler_per_step_Baseline.png`. **This explains the cliff between 80 and 120 numerically.**
+- **The cost per step grows about linearly with the number of buildings** (0.15–0.20 ms per building per step). The cliff does not come from a super-linear physics cost; it comes from crossing the 20 ms line.
+- **Split of one step at 120 (Baseline, shake):** `Physics.Simulate` (= `Physics.RunSimulationStage` = `PxScene.simulate`) 18.8 ms (81 %); `Physics.PublishResultsStage` 4.3 ms (19 %); `PrepareSimulationStage` and our FixedUpdate scripts < 0.15 ms.
+- **The hidden ~5 ms per step is `Physics.PublishResultsStage`**, almost all of it `Physics.ReadTransforms` / `Physics.UpdateRigidbodies`: copying every body's simulated pose back to its Transform. It scales with the number of bodies (1.3 ms at 40, 2.6 at 80, 4.3 at 120) and stays at 2.3 ms per step with debris freeze, where only ~800 bodies are awake: kinematic (frozen) bodies are still visited.
+- **Inside `PxScene.simulate` (PhysX worker threads, CPU time summed over threads, 120 All, shake, per step):** contact generation `PxsContext.contactManagerDiscreteUpdate` ≈ 36 ms, the constraint solver `PxsDynamics.parallelSolver` ≈ 26 ms, contact finalisation `createFinalizeContacts` ≈ 22 ms, broadphase `BpSAP.updateWork` ≈ 8 ms. More CPU time than the 27 ms wall time, because PhysX spreads the step over several cores. Contacts and the solver (joints + contacts) dominate. (These internal markers only became available after the Profiler was enabled for the first `.raw` capture, so they are missing for the runs before `Load_080_All`.)
+- **During the shake, "All" has more contact pairs than Baseline** (≈ 7 000–9 500 vs ≈ 3 000–4 600 narrowphase touches): its buildings stay up longer (more intact joints, more standing elements touching), which is why its per-step cost (31.9 ms) is higher than Baseline's; it still wins because it takes about 1 step per frame instead of 10. Chart: `profiler_counters_120.png`.
+- **Rest of the frame is small at 120:** rendering, scripts and present add only ≈ 5 ms; the challenge is CPU physics, not GPU (GPU time stays 2–5 ms, see `cpu_gpu_shake_120.png`).
+- **Memory grows with load:** Total Used Memory after the shake ≈ 330 → 425 → 470 → 595 → 670 MB for 4 → 120 buildings, about 2.5 MB per building between 40 and 120. The optimizations barely change memory (they change time, not the number of objects). Baseline and Settings at 4 buildings read lower (≈ 330 vs 395 MB) only because they ran first, before later scene loads and the profiler grew the heap. Chart: `memory_vs_load.png`.
+- **Counter oddities to mention or avoid:** the Profiler's "Dynamic Bodies" reports 19 500 at 120 while our own count is 9 750 bodies (it seems to count each body twice), and "Active Constraints" reports hundreds of millions. The charts therefore use our own body count.
 
 ## Measurement method
 

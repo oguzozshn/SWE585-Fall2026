@@ -8,7 +8,10 @@ Usage:  uv run analyze.py <results folder> [output folder]
 
 Expected file names: Load_120_WakeOnDemand_run3.csv (M3) or Load_120_run3.csv (M2, read
 as condition "Baseline"). Each run is first averaged per phase; the table then reports the
-mean and standard deviation of those run averages.
+median, minimum and maximum of those run averages. The median is used because the runs
+drift during a session (the machine heats up, so later runs are slower): one outlying run
+moves the mean but not the median. Error bars in the charts show the range (minimum to
+maximum) of the runs.
 """
 import re
 import sys
@@ -62,7 +65,7 @@ def per_run(frames: pd.DataFrame) -> pd.DataFrame:
 
 
 def summarise(runs: pd.DataFrame) -> pd.DataFrame:
-    table = runs.drop(columns="run").groupby(["load", "condition", "phase"]).agg(["mean", "std"])
+    table = runs.drop(columns="run").groupby(["load", "condition", "phase"]).agg(["median", "min", "max"])
     table.columns = [f"{metric}_{stat}" for metric, stat in table.columns]
     table["runs"] = runs.groupby(["load", "condition", "phase"]).size()
     return table.reset_index()
@@ -77,9 +80,15 @@ def joints_per_run(frames: pd.DataFrame) -> pd.DataFrame:
                      "jointsAtShake": shake["intactJoints"].iloc[0] if len(shake) else float("nan"),
                      "jointsAtEnd": d["intactJoints"].iloc[-1]})
     joints = pd.DataFrame(rows)
-    table = joints.drop(columns="run").groupby(["load", "condition"]).agg(["mean", "std"])
+    table = joints.drop(columns="run").groupby(["load", "condition"]).agg(["median", "min", "max"])
     table.columns = [f"{metric}_{stat}" for metric, stat in table.columns]
     return table.reset_index()
+
+
+def spread(rows: pd.DataFrame, metric: str) -> list[list[float]]:
+    """Asymmetric error bar from the median to the slowest and fastest run."""
+    median = rows[f"{metric}_median"]
+    return [list(median - rows[f"{metric}_min"]), list(rows[f"{metric}_max"] - median)]
 
 
 def conditions_in(table: pd.DataFrame) -> list[str]:
@@ -103,14 +112,14 @@ def fps_vs_load(table, out):
     fig, ax = plt.subplots(figsize=(8, 4.5))
     for condition in conditions_in(table):
         part = shake[shake["condition"] == condition].sort_values("load")
-        ax.errorbar(part["load"], part["fps_mean"], yerr=part["fps_std"], label=condition,
+        ax.errorbar(part["load"], part["fps_median"], yerr=spread(part, "fps"), label=condition,
                     color=COLORS.get(condition), linewidth=2, marker="o", markersize=6, capsize=3)
     ax.axhline(30, color="#555555", linewidth=1, linestyle="--")
     ax.text(ax.get_xlim()[1], 30, " 30 FPS", va="center", fontsize=9, color="#555555")
     # Log scale: FPS spans 4 to 650, and the differences that matter are at high load.
     ax.set_yscale("log")
     ax.set_xticks(sorted(shake["load"].unique()))
-    style(ax, "FPS during the shake vs number of buildings", "FPS (mean of runs, log)", "Buildings")
+    style(ax, "FPS during the shake vs number of buildings", "FPS (median of runs, log)", "Buildings")
     ax.legend(frameon=False, ncol=3, fontsize=9)
     fig.tight_layout()
     fig.savefig(out / "fps_vs_load_shake.png", dpi=150)
@@ -128,11 +137,14 @@ def grouped_bars(table, out, load, columns, labels, title, ylabel, filename, pha
     for i, condition in enumerate(conditions):
         rows = part[part["condition"] == condition]
         if phase is None:
-            values = [rows.loc[rows["phase"] == p, f"{columns[0]}_mean"].mean() for p in PHASES]
-            errors = [rows.loc[rows["phase"] == p, f"{columns[0]}_std"].mean() for p in PHASES]
+            ordered = rows.set_index("phase").reindex(PHASES).reset_index()
+            values = list(ordered[f"{columns[0]}_median"])
+            errors = spread(ordered, columns[0])
         else:
-            values = [rows[f"{c}_mean"].mean() for c in columns]
-            errors = [rows[f"{c}_std"].mean() for c in columns]
+            values = [rows[f"{c}_median"].iloc[0] for c in columns]
+            low = [rows[f"{c}_median"].iloc[0] - rows[f"{c}_min"].iloc[0] for c in columns]
+            high = [rows[f"{c}_max"].iloc[0] - rows[f"{c}_median"].iloc[0] for c in columns]
+            errors = [low, high]
         x = [g + (i - (len(conditions) - 1) / 2) * width for g in range(len(groups))]
         ax.bar(x, values, width * 0.9, yerr=errors, capsize=2, label=condition,
                color=COLORS.get(condition), edgecolor="white", linewidth=1)
@@ -149,12 +161,12 @@ def steps_vs_load(table, out):
     fig, ax = plt.subplots(figsize=(8, 4.5))
     for condition in conditions_in(table):
         part = shake[shake["condition"] == condition].sort_values("load")
-        ax.errorbar(part["load"], part["physicsSteps_mean"], yerr=part["physicsSteps_std"], label=condition,
+        ax.errorbar(part["load"], part["physicsSteps_median"], yerr=spread(part, "physicsSteps"), label=condition,
                     color=COLORS.get(condition), linewidth=2, marker="o", markersize=6, capsize=3)
     ax.axhline(1, color="#555555", linewidth=1, linestyle="--")
     ax.text(ax.get_xlim()[1], 1, " 1 step", va="center", fontsize=9, color="#555555")
     ax.set_xticks(sorted(shake["load"].unique()))
-    style(ax, "Physics steps per frame during the shake (spiral of death)", "Steps per frame (mean)", "Buildings")
+    style(ax, "Physics steps per frame during the shake (spiral of death)", "Steps per frame (median of runs)", "Buildings")
     ax.legend(frameon=False, ncol=3, fontsize=9)
     fig.tight_layout()
     fig.savefig(out / "steps_vs_load_shake.png", dpi=150)
@@ -163,15 +175,15 @@ def steps_vs_load(table, out):
 
 def fps_by_phase(table, out, load):
     grouped_bars(table, out, load, ["fps"], None, f"FPS per phase ({load} buildings)",
-                 "FPS (mean of runs)", f"fps_by_phase_{load}.png")
+                 "FPS (median of runs)", f"fps_by_phase_{load}.png")
 
 
 def frame_breakdown(table, out, load):
     """Stacked bars: Physics.Simulate time and the rest of the frame, shake phase."""
     part = table[(table["load"] == load) & (table["phase"] == "shake")]
     conditions = conditions_in(part)
-    physics = [part.loc[part["condition"] == c, "physicsMs_mean"].mean() for c in conditions]
-    other = [part.loc[part["condition"] == c, "otherMs_mean"].mean() for c in conditions]
+    physics = [part.loc[part["condition"] == c, "physicsMs_median"].iloc[0] for c in conditions]
+    other = [part.loc[part["condition"] == c, "otherMs_median"].iloc[0] for c in conditions]
     fig, ax = plt.subplots(figsize=(9, 4.5))
     x = range(len(conditions))
     ax.bar(x, physics, 0.6, label="Physics.Simulate", color="#257de0", edgecolor="white", linewidth=2)
@@ -180,7 +192,7 @@ def frame_breakdown(table, out, load):
     for i, (p, o) in enumerate(zip(physics, other)):
         ax.text(i, p + o, f"{p + o:.0f} ms", ha="center", va="bottom", fontsize=9)
     ax.set_xticks(list(x), conditions)
-    style(ax, f"Where the frame time goes during the shake ({load} buildings)", "ms per frame (mean)")
+    style(ax, f"Where the frame time goes during the shake ({load} buildings)", "ms per frame (median of runs)")
     ax.legend(frameon=False, fontsize=9)
     fig.tight_layout()
     fig.savefig(out / f"frame_breakdown_shake_{load}.png", dpi=150)
@@ -190,8 +202,8 @@ def frame_breakdown(table, out, load):
 def joints_chart(joints, out, load):
     part = joints[joints["load"] == load]
     conditions = conditions_in(part)
-    at_shake = [part.loc[part["condition"] == c, "jointsAtShake_mean"].mean() for c in conditions]
-    at_end = [part.loc[part["condition"] == c, "jointsAtEnd_mean"].mean() for c in conditions]
+    at_shake = [part.loc[part["condition"] == c, "jointsAtShake_median"].iloc[0] for c in conditions]
+    at_end = [part.loc[part["condition"] == c, "jointsAtEnd_median"].iloc[0] for c in conditions]
     fig, ax = plt.subplots(figsize=(9, 4.5))
     x = list(range(len(conditions)))
     ax.bar([i - 0.2 for i in x], at_shake, 0.38, label="When the shake starts", color="#8a8a8a",
@@ -199,7 +211,7 @@ def joints_chart(joints, out, load):
     ax.bar([i + 0.2 for i in x], at_end, 0.38, label="At the end of the run", color="#257de0",
            edgecolor="white", linewidth=1)
     ax.set_xticks(x, conditions)
-    style(ax, f"Intact joints ({load} buildings): how much the buildings collapse", "Intact joints (mean of runs)")
+    style(ax, f"Intact joints ({load} buildings): how much the buildings collapse", "Intact joints (median of runs)")
     ax.legend(frameon=False, fontsize=9)
     fig.tight_layout()
     fig.savefig(out / f"joints_{load}.png", dpi=150)
@@ -247,6 +259,7 @@ if __name__ == "__main__":
     joints_chart(joints, out_dir, biggest)
 
     shake = table[table["phase"] == "shake"]
-    print(shake[["load", "condition", "fps_mean", "fps_std", "physicsMs_mean", "physicsSteps_mean", "runs"]]
+    print(shake[["load", "condition", "fps_median", "fps_min", "fps_max", "physicsMs_median",
+                 "physicsSteps_median", "runs"]]
           .to_string(index=False, float_format=lambda v: f"{v:.1f}"))
     print(f"\nWritten to {out_dir}")
