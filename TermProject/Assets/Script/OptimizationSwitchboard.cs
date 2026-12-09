@@ -105,6 +105,20 @@ public class OptimizationSwitchboard : MonoBehaviour
         int runs = runner != null ? runner.RunsPerScene : 1;
 
         schedule.Clear();
+        if (DemoMode.Active)
+        {
+            // One run of the condition named on the command line, whatever the load.
+            int index = Array.FindIndex(conditions, c => c.name == DemoMode.Condition);
+            if (index < 0)
+            {
+                Debug.LogError($"OptimizationSwitchboard: no condition '{DemoMode.Condition}', using '{conditions[0].name}'.");
+                index = 0;
+            }
+            schedule.Add((index, 1));
+            schedulePosition = 0;
+            scheduledScene = gameObject.scene.buildIndex;
+            return;
+        }
         for (int i = 0; i < conditions.Length; i++)
         {
             if (conditions[i].minimumLoad > load)

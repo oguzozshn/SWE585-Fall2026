@@ -25,6 +25,11 @@ public class ExperimentRunner : MonoBehaviour
         {
             yield break;
         }
+        if (DemoMode.Active)
+        {
+            yield return DemoRun();
+            yield break;
+        }
         switchboard = FindAnyObjectByType<OptimizationSwitchboard>();
         Scene scene = SceneManager.GetActiveScene();
         string conditionName = switchboard != null ? switchboard.CurrentName : "Baseline";
@@ -77,6 +82,30 @@ public class ExperimentRunner : MonoBehaviour
             Quit();
         }
     }
+    // Presentation recording (see DemoMode): one run of one condition in one scene, or one
+    // screenshot of the intact scene. Nothing is logged.
+    private IEnumerator DemoRun()
+    {
+        if (SceneManager.GetActiveScene().name != DemoMode.Scene)
+        {
+            SceneManager.LoadScene(DemoMode.Scene);
+            yield break;
+        }
+        if (DemoMode.PhotoPath != null)
+        {
+            yield return new WaitForSeconds(1f);
+            ScreenCapture.CaptureScreenshot(DemoMode.PhotoPath);
+            yield return new WaitForSeconds(1f);
+            Quit();
+            yield break;
+        }
+        yield return new WaitForSeconds(intactTime);
+        shaker.StartShake();
+        yield return new WaitUntil(() => shaker.HasShaken);
+        yield return new WaitForSeconds(afterShakeTime);
+        Quit();
+    }
+
     private static void Quit()
     {
 #if UNITY_EDITOR
